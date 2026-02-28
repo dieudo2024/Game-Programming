@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dpwf33e828q0k"]
+
+[ext_resource type="Script" uid="uid://drwikg5ss447p" path="res://Scenes_&_Scripts/laser.gd" id="1_a57uc"]
+[ext_resource type="Texture2D" uid="uid://cnswkp4cy0hdl" path="res://Assets/player ship/shooting laser-sheet.png" id="2_ulmp1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3upe5"]
+radius = 11.0
+height = 190.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ey20c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ulmp1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ulmp1")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 5.0
+}]
+
+[node name="Laser" type="Area2D" unique_id=456172133]
+collision_layer = 8
+collision_mask = 16
+script = ExtResource("1_a57uc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=887907068]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_3upe5")
+
+[node name="LaserSprite2D" type="AnimatedSprite2D" parent="." unique_id=916423245]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_ey20c")
+animation = &"fire"
+autoplay = "fire"
+frame_progress = 0.23675565
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

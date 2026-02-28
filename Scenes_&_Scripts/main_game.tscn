@@ -1,0 +1,270 @@
+[gd_scene format=3 uid="uid://blsnyni2vt6dr"]
+
+[ext_resource type="Script" uid="uid://bb0yd14ynmxq" path="res://Scenes_&_Scripts/player.gd" id="1_1nopp"]
+[ext_resource type="Script" uid="uid://b30qul3kil6cq" path="res://Scenes_&_Scripts/main_game.gd" id="1_q5hgl"]
+[ext_resource type="Texture2D" uid="uid://bktn4dmgi7u2x" path="res://Assets/heart.png" id="2_hutal"]
+[ext_resource type="Texture2D" uid="uid://cv5q5h4uyfab7" path="res://Assets/desert/desert_cloud.png" id="2_ueocn"]
+[ext_resource type="Texture2D" uid="uid://bugex67xw6h3e" path="res://Assets/player ship/sprite_player_spaceship_up_down.png" id="2_wsxp3"]
+[ext_resource type="Texture2D" uid="uid://comd2fd7mrox6" path="res://Assets/desert/desert_sky.png" id="3_abekc"]
+[ext_resource type="Texture2D" uid="uid://0pub2nakjpy6" path="res://Assets/desert/desert_mountain.png" id="3_tx302"]
+[ext_resource type="Texture2D" uid="uid://bok1eptbgvj1n" path="res://Assets/desert/desert_dunefrontt.png" id="4_mifma"]
+[ext_resource type="Texture2D" uid="uid://c3s4kjs187a2g" path="res://Assets/desert/desert_dunemid.png" id="4_tx302"]
+[ext_resource type="Script" uid="uid://b52uryavurx03" path="res://Scenes_&_Scripts/enemy_spawner.gd" id="4_uuam1"]
+[ext_resource type="Texture2D" uid="uid://x8sgs0m3xqor" path="res://Assets/desert/desert_moon.png" id="6_pblsg"]
+[ext_resource type="Script" uid="uid://e4bd0qqnc4k5" path="res://Scenes_&_Scripts/airship_spawner.gd" id="12_tvrnk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_07qfh"]
+atlas = ExtResource("2_wsxp3")
+region = Rect2(0, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40q1y"]
+atlas = ExtResource("2_wsxp3")
+region = Rect2(350, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76l8p"]
+atlas = ExtResource("2_wsxp3")
+region = Rect2(700, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4qmdh"]
+atlas = ExtResource("2_wsxp3")
+region = Rect2(1050, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xs7p1"]
+atlas = ExtResource("2_wsxp3")
+region = Rect2(1400, 0, 350, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_py8p2"]
+atlas = ExtResource("2_wsxp3")
+region = Rect2(1750, 0, 350, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m2gw7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_07qfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40q1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76l8p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qmdh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xs7p1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_py8p2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_py8p2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xs7p1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4qmdh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76l8p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40q1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_07qfh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yfp0s"]
+radius = 10.999992
+height = 136.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pfrs0"]
+distance = -646.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_q5hgl"]
+distance = -1.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tvrnk"]
+distance = -9.616506e-07
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8goi3"]
+
+[node name="MainGame" type="Node2D" unique_id=997434386]
+script = ExtResource("1_q5hgl")
+
+[node name="ParallaxBG" type="Node2D" parent="." unique_id=105323955]
+
+[node name="sky" type="Parallax2D" parent="ParallaxBG" unique_id=256526630]
+repeat_size = Vector2(1900, 0)
+
+[node name="Sky" type="Sprite2D" parent="ParallaxBG/sky" unique_id=212749140]
+texture = ExtResource("3_abekc")
+centered = false
+
+[node name="clouds" type="Parallax2D" parent="ParallaxBG" unique_id=661630343]
+repeat_size = Vector2(1900, 0)
+autoscroll = Vector2(-100, 0)
+
+[node name="DesertCloud" type="Sprite2D" parent="ParallaxBG/clouds" unique_id=576553804]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, -4.7683716e-07)
+scale = Vector2(1, 0.7160494)
+texture = ExtResource("2_ueocn")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2304, 648)
+
+[node name="mountain" type="Parallax2D" parent="ParallaxBG" unique_id=199129984]
+repeat_size = Vector2(1900, 0)
+autoscroll = Vector2(-250, 0)
+
+[node name="DesertMountain" type="Sprite2D" parent="ParallaxBG/mountain" unique_id=1231838474]
+position = Vector2(0, 42.999996)
+scale = Vector2(0.5, 0.645)
+texture = ExtResource("3_tx302")
+centered = false
+
+[node name="desert_dunemid" type="Parallax2D" parent="ParallaxBG" unique_id=2023531075]
+repeat_size = Vector2(1900, 0)
+autoscroll = Vector2(-500, 0)
+
+[node name="dunemid" type="Sprite2D" parent="ParallaxBG/desert_dunemid" unique_id=3404853]
+position = Vector2(0, 175.00002)
+scale = Vector2(1.0105262, 0.47300005)
+texture = ExtResource("4_tx302")
+centered = false
+region_rect = Rect2(0, 0, 2304, 648)
+
+[node name="desert_dunefront" type="Parallax2D" parent="ParallaxBG" unique_id=2019436163]
+repeat_size = Vector2(1900, 0)
+autoscroll = Vector2(-800, 0)
+
+[node name="dunefront" type="Sprite2D" parent="ParallaxBG/desert_dunefront" unique_id=1284821875]
+position = Vector2(0, 243.00002)
+scale = Vector2(0.5, 0.40499994)
+texture = ExtResource("4_mifma")
+centered = false
+
+[node name="moon" type="Parallax2D" parent="ParallaxBG" unique_id=1203019094]
+
+[node name="DesertMoon" type="Sprite2D" parent="ParallaxBG/moon" unique_id=1823831630]
+scale = Vector2(0.3026316, 0.26999998)
+texture = ExtResource("6_pblsg")
+centered = false
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=79072266 groups=["player"]]
+position = Vector2(125, 92)
+collision_layer = 2
+collision_mask = 36
+script = ExtResource("1_1nopp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=907547963]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_m2gw7")
+autoplay = "default"
+frame = 7
+frame_progress = 0.05393449
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2073471457]
+position = Vector2(-1, 2)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_yfp0s")
+
+[node name="LaserTimer" type="Timer" parent="Player" unique_id=1487649883]
+wait_time = 0.5
+one_shot = true
+
+[node name="BombTimer" type="Timer" parent="Player" unique_id=1755059869]
+one_shot = true
+
+[node name="Hearts" type="Node2D" parent="." unique_id=971034987]
+position = Vector2(3, 29)
+
+[node name="Heart1" type="Sprite2D" parent="Hearts" unique_id=1849071072]
+position = Vector2(31, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_hutal")
+
+[node name="Heart2" type="Sprite2D" parent="Hearts" unique_id=270431976]
+position = Vector2(75, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_hutal")
+
+[node name="Heart3" type="Sprite2D" parent="Hearts" unique_id=668036420]
+position = Vector2(120, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_hutal")
+
+[node name="Heart4" type="Sprite2D" parent="Hearts" unique_id=2093587557]
+position = Vector2(163, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_hutal")
+
+[node name="Heart5" type="Sprite2D" parent="Hearts" unique_id=1750536423]
+position = Vector2(206, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_hutal")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=363108848]
+texture_repeat = 2
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1632853384]
+shape = SubResource("WorldBoundaryShape2D_pfrs0")
+
+[node name="TopBoundery" type="StaticBody2D" parent="." unique_id=747503038]
+collision_layer = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopBoundery" unique_id=1030612933]
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_q5hgl")
+
+[node name="EnemySpawner" type="Node" parent="." unique_id=266407854]
+script = ExtResource("4_uuam1")
+
+[node name="SpawnMarker" type="Marker2D" parent="EnemySpawner" unique_id=1703080117]
+position = Vector2(1278, 207)
+
+[node name="Timer" type="Timer" parent="EnemySpawner" unique_id=545505356]
+wait_time = 4.0
+autostart = true
+
+[node name="RightBoundery" type="StaticBody2D" parent="." unique_id=565089844]
+position = Vector2(0, 110)
+collision_layer = 32
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundery" unique_id=2138939221]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_tvrnk")
+
+[node name="LeftBoundery" type="StaticBody2D" parent="." unique_id=782829586]
+position = Vector2(1150, 7)
+rotation = -1.5707964
+collision_layer = 32
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBoundery" unique_id=1395681132]
+position = Vector2(5, 5)
+shape = SubResource("WorldBoundaryShape2D_8goi3")
+
+[node name="AirshipSpawner" type="Node" parent="." unique_id=867351366]
+script = ExtResource("12_tvrnk")
+
+[node name="Marker2D" type="Marker2D" parent="AirshipSpawner" unique_id=469670200]
+position = Vector2(1546, 345)
+
+[node name="Timer" type="Timer" parent="AirshipSpawner" unique_id=1611899256]
+wait_time = 4.0
+autostart = true
+
+[connection signal="timeout" from="EnemySpawner/Timer" to="EnemySpawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="AirshipSpawner/Timer" to="AirshipSpawner" method="_on_timer_timeout"]

@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dfh0r02qtsp0b"]
+
+[ext_resource type="Texture2D" uid="uid://05r2ltia384x" path="res://Assets/enemies/explosion-sheet.png" id="1_4t6xk"]
+[ext_resource type="Script" uid="uid://dp6gi03r8tsao" path="res://Scenes_&_Scripts/explosion.gd" id="1_gjn6w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwfeg"]
+atlas = ExtResource("1_4t6xk")
+region = Rect2(0, 0, 400, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cme6u"]
+atlas = ExtResource("1_4t6xk")
+region = Rect2(400, 0, 400, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vws6s"]
+atlas = ExtResource("1_4t6xk")
+region = Rect2(800, 0, 400, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwkrp"]
+atlas = ExtResource("1_4t6xk")
+region = Rect2(1200, 0, 400, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5ixn"]
+atlas = ExtResource("1_4t6xk")
+region = Rect2(1600, 0, 400, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oai6f"]
+atlas = ExtResource("1_4t6xk")
+region = Rect2(2000, 0, 400, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_563cs"]
+atlas = ExtResource("1_4t6xk")
+region = Rect2(2400, 0, 400, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gjn6w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwfeg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cme6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vws6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwkrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5ixn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oai6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_563cs")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fnwcf"]
+radius = 85.146935
+
+[node name="Explosion" type="Area2D" unique_id=292926563]
+collision_layer = 8
+collision_mask = 16
+script = ExtResource("1_gjn6w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1095344555]
+sprite_frames = SubResource("SpriteFrames_gjn6w")
+animation = &"explosion"
+frame = 6
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=93561957]
+shape = SubResource("CircleShape2D_fnwcf")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
